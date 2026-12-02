@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 378" role="img" aria-labelledby="title description">
+  <title id="title">Равные владения у Фалея и общая земля у Уинстэнли</title>
+  <desc id="description">У Фалея два одинаковых владения относятся к разным гражданам. У Уинстэнли семьи пользуются общим земельным фондом.</desc>
+  <rect x="1" y="1" width="638" height="376" rx="28" fill="#121e33" stroke="#51617a" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" fill="#f2f5fb">
+    <text x="32" y="47" font-size="27" font-weight="650">Фалей · равные владения</text>
+    <text x="32" y="83" font-size="22">Одно владение у каждого гражданина</text>
+    <g fill="#203d63" stroke="#7eaef0" stroke-width="3">
+      <rect x="32" y="103" width="276" height="58" rx="11"/>
+      <rect x="332" y="103" width="276" height="58" rx="11"/>
+    </g>
+    <g text-anchor="middle" font-size="22">
+      <text x="170" y="140">Участок А</text>
+      <text x="470" y="140">Участок Б</text>
+    </g>
+    <path d="M32 188H608" stroke="#51617a" stroke-width="2"/>
+    <text x="32" y="234" font-size="27" font-weight="650">Уинстэнли · общая земля</text>
+    <text x="32" y="270" font-size="22">Семьи пользуются одним земельным фондом</text>
+    <rect x="32" y="290" width="576" height="58" rx="11" fill="#543721" stroke="#f2ae76" stroke-width="3"/>
+    <text x="320" y="328" text-anchor="middle" font-size="22">Общий земельный фонд</text>
+  </g>
+</svg>
