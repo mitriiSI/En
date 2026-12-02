@@ -4,7 +4,7 @@
   <rect x="1" y="1" width="638" height="376" rx="28" fill="#121e33" stroke="#51617a" stroke-width="2"/>
   <g font-family="system-ui, sans-serif" fill="#f2f5fb">
     <text x="32" y="47" font-size="27" font-weight="650">Фалей · равные владения</text>
-    <text x="32" y="83" font-size="22">Одно владение у каждого гражданина</text>
+    <text x="32" y="83" font-size="22">У граждан отдельные участки равного размера</text>
     <g fill="#203d63" stroke="#7eaef0" stroke-width="3">
       <rect x="32" y="103" width="276" height="58" rx="11"/>
       <rect x="332" y="103" width="276" height="58" rx="11"/>
