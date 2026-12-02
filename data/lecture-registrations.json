@@ -598,7 +598,7 @@
       "item": {
         "id": "utopicheskiy-socializm-test",
         "type": "test",
-        "src": "data/tests/politucheniya.json",
+        "src": "data/tests/politucheniya-utopia.json",
         "topic": "utopicheskiy-socializm",
         "title": "Ранний утопический социализм (02.12)",
         "date": "2026-12-02"
