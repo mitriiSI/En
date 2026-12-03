@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" role="img" aria-labelledby="title description">
   <title id="title">Архетипический мотив и конкретные образы героя</title>
-  <desc id="description">Из общего мотива защиты другого человека выходят два разных образа: князь в фильме и защитник в сказке. Размеры условны.</desc>
+  <desc id="description">Синий блок показывает общий мотив защиты. Оранжевые блоки показывают два образа: князя в фильме и героя в сказке.</desc>
   <rect x="1" y="1" width="638" height="268" rx="23" fill="#101a30" stroke="#324665"/>
   <path d="M320 99v27m-160 0h320M160 126v31m320-31v31" fill="none" stroke="#92a8c9" stroke-width="3"/>
   <path d="m153 148 7 9 7-9m306 0 7 9 7-9" fill="none" stroke="#92a8c9" stroke-width="3" stroke-linecap="round"/>
