@@ -5,7 +5,7 @@ download.addEventListener('click', async () => {
   download.disabled = true;
   status.textContent = 'Готовлю файл…';
   try {
-    const response = await fetch('deck.json');
+    const response = await fetch('deck-01-dec.json');
     if (!response.ok) throw new Error('Файл недоступен');
     const { base64 } = await response.json();
     const bytes = Uint8Array.from(atob(base64), character => character.charCodeAt(0));

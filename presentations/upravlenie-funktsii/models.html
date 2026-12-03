@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Планирование и организация · 3D-модели</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b1429; --panel2:#152341; --line:#31466d; --text:#eef4ff; --muted:#a7c7ff; --orange:#ffa660; }
+  body { margin:auto; width:min(100% - 2rem, 52rem); padding:1.75rem 0 4rem; background:var(--bg); color:var(--text); font:1rem/1.5 system-ui,sans-serif; }
+  section { padding:1rem; margin-block:1rem; border:1px solid var(--line); border-radius:1rem; background:var(--panel2); }
+  h1,h2 { line-height:1.2; } a { color:var(--muted); } .wg-lead { color:var(--muted); }
+  .wg-badge { margin-inline-end:.65em; color:var(--orange); font-weight:700; }
+  .wg-chips { display:flex; flex-wrap:wrap; gap:.45rem; }
+  .wg-chip { padding:.55rem .75rem; border:1px solid #718cc1; border-radius:.6rem; color:var(--text); background:var(--bg); cursor:pointer; }
+  .wg-chip.on { border-color:var(--orange); }
+  .wg-out { margin-block:.6rem; }
+</style>
+<script defer src="lib/widgets.js"></script>
+<script defer src="lib/scene3d.js?v=40"></script>
+<script defer src="lib/upravlenie3d-common.js"></script>
+<script defer src="presentations/upravlenie-funktsii/scenes.js"></script>
+</head>
+<body>
+<a href="./#/s/upravlenie/l6">Вернуться к конспекту</a>
+<h1>Планирование и организация</h1>
+<main>
+<section id="plan"><h2>План работы деканата</h2><p>Синий — стратегия, голубой — тактика, оранжевый — операции.</p><div class="wg-slot" data-w="tu-dec-plan"></div></section>
+<section id="raci"><h2>Матрица RACI</h2><p>Синий — исполнитель, оранжевый — ответственный за итог, фиолетовый — консультант, голубой — получатель информации.</p><div class="wg-slot" data-w="tu-dec-raci"></div></section>
+</main>
+</body>
+</html>
