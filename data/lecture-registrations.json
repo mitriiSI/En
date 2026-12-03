@@ -1,4 +1,5 @@
-{ "entries": [
+{
+  "entries": [
     {
       "section": "ekonomika",
       "item": {
@@ -809,6 +810,16 @@
         "title": "Теория управления. Процессный подход и функции управления",
         "type": "markdown",
         "src": "content/upravlenie-prezentatsiya-funktsii.md"
+      }
+    },
+    {
+      "section": "upravlenie",
+      "item": {
+        "id": "l6-december",
+        "title": "Планирование и организация (01.12.2026)",
+        "type": "markdown",
+        "src": "content/upravlenie-planirovanie-organizatsiya-01-12.md",
+        "date": "2026-12-01"
       }
     }
   ]
