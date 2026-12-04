@@ -2093,6 +2093,109 @@
               "a": "Да, если доход каждого вырос в одинаковой пропорции."
             }
           ]
+        },
+        {
+          "id": "ekonomika-kratko-tema1",
+          "title": "Тема I. Предмет экономической теории",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/ekonomika-kratko-tema1.md"
+        },
+        {
+          "id": "ekonomika-kratko-metod-blaga",
+          "title": "Тема II. Институционализм, Кейнс, монетаризм; метод и функции экономической теории; блага",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/ekonomika-kratko-metod-blaga.md",
+          "sort": "2026-09-b"
+        },
+        {
+          "id": "ekonomika-kratko-potrebnosti-kpv",
+          "title": "Потребности и ресурсы, факторы производства, эффективность, КПВ",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/ekonomika-kratko-potrebnosti-kpv.md",
+          "sort": "2026-09-c"
+        },
+        {
+          "id": "ekonomika-kratko-sistemy",
+          "title": "Экономические системы: спонтанный порядок и иерархия, типы систем, новая экономика (05.10)",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/ekonomika-kratko-sistemy.md",
+          "date": "2026-10-05"
+        },
+        {
+          "id": "ekonomika-kratko-sobstvennost",
+          "title": "Собственность: права Оноре, теорема Коуза, режимы собственности, приватизация",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/ekonomika-kratko-sobstvennost.md",
+          "sort": "2026-10-05b"
+        },
+        {
+          "id": "ekonomika-kratko-rynok",
+          "title": "Рынок: условия возникновения, круговорот, функции, виды, провалы рынка",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/ekonomika-kratko-rynok.md",
+          "sort": "2026-10-05c"
+        },
+        {
+          "id": "ekonomika-kratko-dengi",
+          "title": "Деньги: происхождение, функции, виды, денежная система (12.10)",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/ekonomika-kratko-dengi.md",
+          "date": "2026-10-12"
+        },
+        {
+          "id": "ekonomika-kratko-spros-predlozhenie",
+          "title": "Спрос и предложение: факторы, закон спроса и исключения, закон предложения (19.10)",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/ekonomika-kratko-spros-predlozhenie.md",
+          "date": "2026-10-19"
+        },
+        {
+          "id": "ekonomika-kratko-ravnovesie",
+          "title": "Рыночное равновесие и эластичность спроса и предложения; начало темы «Фирма» (26.10)",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/ekonomika-kratko-ravnovesie.md",
+          "date": "2026-10-26"
+        },
+        {
+          "id": "ekonomika-kratko-firma",
+          "title": "Фирма: формы, издержки, прибыль, эффект масштаба (02.11)",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/ekonomika-kratko-firma.md",
+          "date": "2026-11-02"
+        },
+        {
+          "id": "ekonomika-kratko-konkurenciya",
+          "title": "Конкуренция: виды, рыночные структуры, ценовая дискриминация, олигополия, антитрестовские законы (09.11, 16.11)",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/ekonomika-kratko-konkurenciya.md",
+          "date": "2026-11-09"
+        },
+        {
+          "id": "ekonomika-kratko-potrebitel",
+          "title": "Теория поведения потребителя: полезность, законы Госсена, кривые безразличия, виды спроса (16.11)",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/ekonomika-kratko-potrebitel.md",
+          "date": "2026-11-16"
+        },
+        {
+          "id": "ekonomika-kratko-faktory-proizvodstva",
+          "title": "Рынки факторов производства (23.11)",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/ekonomika-kratko-faktory-proizvodstva.md",
+          "date": "2026-11-23"
         }
       ]
     },
@@ -7377,6 +7480,62 @@
           "title": "Планирование и организация (01.12.2026)",
           "type": "markdown",
           "src": "content/upravlenie-planirovanie-organizatsiya-01-12.md",
+          "date": "2026-12-01"
+        },
+        {
+          "id": "upravlenie-kratko-l1",
+          "title": "Лекция 1. Понятие управления (08.09)",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/upravlenie-kratko-l1.md",
+          "date": "2026-09-08"
+        },
+        {
+          "id": "upravlenie-kratko-l2",
+          "title": "Лекция 2. Западные школы управления (22.09)",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/upravlenie-kratko-l2.md",
+          "date": "2026-09-22"
+        },
+        {
+          "id": "upravlenie-kratko-l3",
+          "title": "Лекция 3. Отечественные школы управления (06.10)",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/upravlenie-kratko-l3.md",
+          "date": "2026-10-06"
+        },
+        {
+          "id": "upravlenie-kratko-l4",
+          "title": "Лекция 4. Системный подход (20.10)",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/upravlenie-kratko-l4.md",
+          "date": "2026-10-20"
+        },
+        {
+          "id": "upravlenie-kratko-l5",
+          "title": "Лекция 5. Организация и организационные структуры (03.11)",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/upravlenie-kratko-l5.md",
+          "date": "2026-11-03"
+        },
+        {
+          "id": "upravlenie-kratko-l6",
+          "title": "Лекция 6. Функции управления (17.11)",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/upravlenie-kratko-l6.md",
+          "date": "2026-11-17"
+        },
+        {
+          "id": "upravlenie-kratko-l6-december",
+          "title": "Планирование и организация (01.12.2026)",
+          "type": "markdown",
+          "group": "briefs",
+          "src": "content/upravlenie-kratko-l6-december.md",
           "date": "2026-12-01"
         }
       ]
