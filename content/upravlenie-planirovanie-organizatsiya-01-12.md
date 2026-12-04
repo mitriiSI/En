@@ -33,9 +33,9 @@
 <details open class="inline-learning u2-keep" data-study-id="tu-dec-plan-terms" data-steps="2,3" data-recall="В какой последовательности цель превращается в план работ?">
 <summary>Уровни планирования</summary>
 <div class="learn-fallback"><ol>
-<li data-prompt="Что задаёт стратегия?" data-hint="Результат для организации"><details><summary>Что задаёт стратегия?</summary><p class="learn-model-answer">Направление и результат для организации.</p></details></li>
-<li data-prompt="Что переводит в работу тактика?" data-hint="Задачи подразделений"><details><summary>Что переводит в работу тактика?</summary><p class="learn-model-answer">Переводит общий курс в задачи и программы подразделений.</p></details></li>
-<li data-prompt="Что задаёт оперативный план?" data-hint="Ближайшие действия"><details><summary>Что задаёт оперативный план?</summary><p class="learn-model-answer">Ближайшие действия, сроки и исполнителей.</p></details></li>
+<li data-prompt="Что задаёт стратегия?" data-hint="Результат для организации"><details open><summary>Что задаёт стратегия?</summary><p class="learn-model-answer">Направление и результат для организации.</p></details></li>
+<li data-prompt="Что переводит в работу тактика?" data-hint="Задачи подразделений"><details open><summary>Что переводит в работу тактика?</summary><p class="learn-model-answer">Переводит общий курс в задачи и программы подразделений.</p></details></li>
+<li data-prompt="Что задаёт оперативный план?" data-hint="Ближайшие действия"><details open><summary>Что задаёт оперативный план?</summary><p class="learn-model-answer">Ближайшие действия, сроки и исполнителей.</p></details></li>
 </ol></div>
 </details>
 
@@ -64,10 +64,10 @@
 <details open class="inline-learning u2-keep" data-study-id="tu-dec-raci-terms" data-steps="2,4" data-recall="Назови роли RACI для подготовки и утверждения шаблона ответа.">
 <summary>Роли в матрице RACI</summary>
 <div class="learn-fallback"><ol>
-<li data-prompt="За что отвечает R?" data-hint="Выполнение"><details><summary>За что отвечает R?</summary><p class="learn-model-answer">Выполняет работу.</p></details></li>
-<li data-prompt="За что отвечает A?" data-hint="Итоговое согласование"><details><summary>За что отвечает A?</summary><p class="learn-model-answer">Отвечает за итог и обладает полномочиями его утвердить.</p></details></li>
-<li data-prompt="Зачем подключают C?" data-hint="Мнение до решения"><details><summary>Зачем подключают C?</summary><p class="learn-model-answer">Получают консультацию до решения.</p></details></li>
-<li data-prompt="Что получает I?" data-hint="Уведомление"><details><summary>Что получает I?</summary><p class="learn-model-answer">Информацию о ходе работы или результате.</p></details></li>
+<li data-prompt="За что отвечает R?" data-hint="Выполнение"><details open><summary>За что отвечает R?</summary><p class="learn-model-answer">Выполняет работу.</p></details></li>
+<li data-prompt="За что отвечает A?" data-hint="Итоговое согласование"><details open><summary>За что отвечает A?</summary><p class="learn-model-answer">Отвечает за итог и обладает полномочиями его утвердить.</p></details></li>
+<li data-prompt="Зачем подключают C?" data-hint="Мнение до решения"><details open><summary>Зачем подключают C?</summary><p class="learn-model-answer">Получают консультацию до решения.</p></details></li>
+<li data-prompt="Что получает I?" data-hint="Уведомление"><details open><summary>Что получает I?</summary><p class="learn-model-answer">Информацию о ходе работы или результате.</p></details></li>
 </ol></div>
 </details>
 
