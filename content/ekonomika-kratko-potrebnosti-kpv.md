@@ -37,3 +37,4 @@
 
 [Открыть полный конспект](#/s/ekonomika/potrebnosti-kpv)
 
+

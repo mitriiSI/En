@@ -36,3 +36,4 @@
 
 [Открыть полный конспект](#/s/ekonomika/sobstvennost)
 
+
