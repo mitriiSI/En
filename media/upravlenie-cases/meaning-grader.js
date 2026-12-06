@@ -1,8 +1,10 @@
-const verdicts = { met: 'Учтено', partial: 'Частично', missing: 'Пропущено или есть ошибка' };
+const verdicts = { unrated: 'Оцени самостоятельно', met: 'Раскрыто полностью', partial: 'Раскрыто частично', missing: 'Пропущено', incorrect: 'Есть ошибка' };
 const verdictColors = {
   met: 'var(--ok, #3ddc97)',
   partial: 'var(--orange, #ff8a1f)',
-  missing: 'var(--bad, #ff5a64)'
+  missing: 'var(--bad, #ff5a64)',
+  incorrect: 'var(--bad, #ff5a64)',
+  unrated: 'var(--muted, #aab8cb)'
 };
 
 function decodeFeedback(raw, rubric) {
@@ -120,12 +122,12 @@ export function mount(root, lesson, caseFile = 'cases-clarified.json?v=1') {
       <div class="assignment-voice"><button id="voice" type="button" class="ib" aria-label="Голосовой ввод" title="Начать диктовку" aria-pressed="false"><svg class="voice-start" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><svg class="voice-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button><span id="voice-status" role="status" class="assignment-muted"></span></div>
       <progress id="voice-progress" class="voice-progress" aria-label="Загрузка голосового ввода" max="100" hidden></progress>
       <p class="assignment-muted">Речь распознаётся на устройстве. При первом запуске загрузится модель (около 50 МБ).</p>
-      <p id="privacy" class="assignment-muted">После нажатия кнопки ответ отправится в GigaChat для проверки.</p>
-      <button id="grade" type="submit" class="ib primary">Проверить</button>
+      <p id="privacy" class="assignment-muted">Ответ остаётся в этом браузере. После отправки сравни его с эталоном и оцени каждый критерий самостоятельно.</p>
+      <button id="grade" type="submit" class="ib primary">Показать эталон</button>
       <p id="status" role="status" class="assignment-muted"></p>
     </form>
     <section id="feedback" hidden aria-labelledby="feedback-title">
-      <h3 id="feedback-title">Разбор ответа</h3>
+      <h3 id="feedback-title">Эталон и самопроверка</h3>
       <ul id="criteria"></ul>
       <p id="feedback-version" class="assignment-muted" hidden>Этот разбор относится к предыдущей версии ответа.</p>
     </section>
@@ -457,19 +459,23 @@ export function mount(root, lesson, caseFile = 'cases-clarified.json?v=1') {
       verdict.textContent = verdicts[result.status];
       verdict.style.color = verdictColors[result.status];
       strong.append(cases[selected].criteria[index][0] + ' · ', verdict);
-      li.append(strong, document.createElement('br'), result.comment);
-      if (result.evidence) {
-        const quote = document.createElement('p');
-        quote.textContent = 'В твоём ответе: «' + result.evidence + '»';
-        li.append(quote);
+      const reference = document.createElement('p');
+      reference.textContent = cases[selected].criteria[index][1];
+      const label = document.createElement('label');
+      label.textContent = 'Моя оценка критерия: ';
+      const select = document.createElement('select');
+      select.setAttribute('aria-label', 'Моя оценка: ' + cases[selected].criteria[index][0]);
+      for (const key of ['unrated', 'met', 'partial', 'missing', 'incorrect']) {
+        select.add(new Option(verdicts[key], key));
       }
-      if (result.revision) {
-        const revision = document.createElement('p');
-        const label = document.createElement('strong');
-        label.textContent = 'Как дополнить';
-        revision.append(label, document.createElement('br'), result.revision);
-        li.append(revision);
-      }
+      select.value = result.status;
+      select.addEventListener('change', () => {
+        result.status = select.value;
+        verdict.textContent = verdicts[result.status];
+        verdict.style.color = verdictColors[result.status];
+      });
+      label.append(select);
+      li.append(strong, reference, label);
       $('criteria').append(li);
     }
   }
@@ -479,9 +485,6 @@ export function mount(root, lesson, caseFile = 'cases-clarified.json?v=1') {
     const draft = drafts[selected];
     draft.answer = $('answer').value;
     if (draft.feedback && draft.answer.trim() !== draft.reviewedAnswer) {
-      draft.feedback = null;
-      draft.reviewedAnswer = '';
-      draft.status = '';
       renderFeedback();
     } else if (!draft.pending && !draft.feedback && draft.status) {
       draft.status = '';
@@ -489,39 +492,21 @@ export function mount(root, lesson, caseFile = 'cases-clarified.json?v=1') {
     }
   });
 
-  $('form').addEventListener('submit', async event => {
+  $('form').addEventListener('submit', event => {
     event.preventDefault();
     stopVoice(true);
-    const index = selected;
-    const draft = drafts[index];
+    const draft = drafts[selected];
     const submitted = $('answer').value.trim();
-    if (draft.pending) return;
     if (!submitted) {
       draft.status = 'Сначала напиши ответ.';
       renderFeedback();
       $('answer').focus();
       return;
     }
-    draft.pending = true;
-    draft.feedback = null;
-    draft.status = 'Проверяем ответ…';
+    draft.feedback = cases[selected].criteria.map(() => ({ status: 'unrated' }));
+    draft.reviewedAnswer = submitted;
+    draft.status = 'Сверь ответ с эталоном. Автоматическая оценка отключена из-за выявленных ошибок; отметь каждый критерий самостоятельно.';
     renderFeedback();
-    try {
-      const feedback = await checkAnswer(cases[index], submitted);
-      if (draft.answer.trim() === submitted) {
-        draft.feedback = feedback;
-        draft.reviewedAnswer = submitted;
-        draft.status = 'Разбор готов.';
-      } else {
-        draft.status = 'Ответ изменился во время проверки. Отправь новую версию.';
-      }
-    } catch (error) {
-      const reason = error.name === 'AbortError' ? 'Проверка заняла слишком много времени.' : error.message;
-      draft.status = reason + ' Можно повторить запрос.';
-    } finally {
-      draft.pending = false;
-      if (root.isConnected && index === selected) renderFeedback();
-    }
   });
 
   fetch(new URL(caseFile, import.meta.url)).then(response => {
