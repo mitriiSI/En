@@ -1,0 +1,8 @@
+{
+  "modules": [
+    {
+      "src": "lib/istoriya-rossii-brest-proverka3d.js",
+      "widgets": ["brest-conditions-check3d"]
+    }
+  ]
+}
