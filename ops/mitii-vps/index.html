@@ -6,6 +6,7 @@
 <title>Митя</title>
 <link rel="manifest" href="/manifest.webmanifest?v=8">
 <link rel="stylesheet" href="lib/portal.css?v=5">
+<link rel="stylesheet" href="lib/presentation-files.css?v=1">
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=8">
 <link rel="icon" type="image/png" href="/icons/favicon.png?v=8">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
@@ -389,6 +390,7 @@
 <script src="lib/ai.js?v=11" defer></script>
 <script src="lib/widgets.js"></script>
 <script src="lib/portal.js?v=13"></script>
+<script src="lib/presentation-files.js?v=1"></script>
 <script src="lib/video.js?v=13"></script>
 <script src="lib/tests.js?v=4"></script>
 <script src="lib/scene3d.js?v=43"></script>
@@ -585,7 +587,9 @@
     else if (r.v === 'sub') sub(v, r.sid, r.gid);
     else item(v, r.sid, r.iid);
     v.scrollTop = 0;
-    if (window.Mitii) Mitii.view(r, r.v === 'item' ? itemById(r.sid, r.iid) : null);
+    var currentItem = r.v === 'item' ? itemById(r.sid, r.iid) : null;
+    if (window.Mitii) Mitii.view(r, currentItem);
+    if (window.MitiiPresentationFiles) MitiiPresentationFiles.view(r, currentItem, currentItem && currentItem.parent ? itemById(r.sid, currentItem.parent) : null);
   }
 
   /* home */
@@ -712,7 +716,7 @@
     else if (it.type === 'cards') cards(it, v);
     else if (it.type === 'test' && window.HubTests) HubTests.page(v, it, pn(sid, iid));
     else if (it.type === 'graphs' && window.EkoGrafiki) EkoGrafiki.page(v, it);
-    else if (it.type === 'page') pageView(it, v);
+    else if (it.type === 'page') pageView(it, v, sid);
     else if (it.type === 'folder') folderView(it, v, sid);
     else if (it.type === 'file') v.innerHTML = '<div class="page"><a class="ib" href="' + esc(it.url) + '" download="' + esc(it.filename || '') + '">Скачать файл</a></div>';
     else if (it.type === 'video') v.innerHTML = '<div class="page"><video controls playsinline preload="metadata" style="width:100%;border-radius:16px;background:#000;display:block"' +
@@ -816,10 +820,11 @@
         : '<div class="row" data-item="' + esc(sid) + '/' + esc(c.id) + '">' + inner + '<span class="go">›</span></div>';
     }).join('') + '</div></div>';
   }
-  function pageView(it, v) {
+  function pageView(it, v, sid) {
+    var downloadPermission = sid === 'presentations' ? ' allow-downloads' : '';
     var f = it.html != null
-      ? '<iframe class="pf" allowfullscreen allow="fullscreen" sandbox="allow-scripts allow-popups allow-forms"></iframe>'
-      : '<iframe class="pf" allowfullscreen allow="fullscreen" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" src="' + esc(it.url) + '"></iframe>';
+      ? '<iframe class="pf" allowfullscreen allow="fullscreen" sandbox="allow-scripts allow-popups allow-forms' + downloadPermission + '"></iframe>'
+      : '<iframe class="pf" allowfullscreen allow="fullscreen" sandbox="allow-scripts allow-same-origin allow-popups allow-forms' + downloadPermission + '" src="' + esc(it.url) + '"></iframe>';
     v.innerHTML = '<div class="pagewrap">' + f + '</div>';
     if (it.html != null) v.querySelector('iframe').srcdoc = it.html;
   }

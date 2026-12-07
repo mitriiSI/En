@@ -23,6 +23,7 @@ from werkzeug.security import check_password_hash
 from funding import UNITS, allocated_total, equivalents, parse_date, period, period_cost
 from ai_client import GatewayError, call as ai_call, stream as ai_stream
 from workspace import CONTENT_LIMIT, HOME, MATERIALS, PUBLISH, SCHEMA as WORKSPACE_SCHEMA, register_workspace, workspace_path
+from presentation_files import API as PRESENTATION_FILES_API, MAX_FILE_SIZE, SCHEMA as PRESENTATION_FILES_SCHEMA, register_presentation_files
 
 SESSION_COOKIE = '__Host-mitii_entry'
 BROWSER_COOKIE = '__Host-mitii_browser'
@@ -82,6 +83,7 @@ def create_app(test_config=None):
         PUBLIC_ROOT=os.environ.get('MITII_PUBLIC_ROOT', '/srv/public'),
         AUTH_FILE=os.environ.get('MITII_AUTH_FILE', '/run/mitii/auth.json'),
         DATABASE=os.environ.get('MITII_DATABASE', '/var/lib/mitii/site.sqlite3'),
+        PRESENTATION_FILES_DIR=os.environ.get('MITII_PRESENTATION_FILES_DIR'),
         GEOIP_FILE=os.environ.get('MITII_GEOIP_FILE', '/geoip/city.mmdb'),
         PUBLIC_ORIGIN=os.environ.get('MITII_ORIGIN', 'https://mitii.ru'),
         TIMEZONE=os.environ.get('MITII_TIMEZONE', 'Europe/Moscow'),
@@ -90,6 +92,8 @@ def create_app(test_config=None):
     )
     if test_config:
         app.config.update(test_config)
+    if not app.config['PRESENTATION_FILES_DIR']:
+        app.config['PRESENTATION_FILES_DIR'] = str(Path(app.config['DATABASE']).parent / 'presentation-files')
     timezone = ZoneInfo(app.config['TIMEZONE'])
     login_lock = threading.Lock()
     geoip = None
@@ -100,6 +104,7 @@ def create_app(test_config=None):
         connection.execute('PRAGMA journal_mode=WAL')
         connection.executescript(SCHEMA)
         connection.executescript(WORKSPACE_SCHEMA)
+        connection.executescript(PRESENTATION_FILES_SCHEMA)
         additions = {
             'fund_settings': {'budget_mode': "TEXT NOT NULL DEFAULT 'manual'", 'rate': 'INTEGER NOT NULL DEFAULT 0',
                               'rate_unit': "TEXT NOT NULL DEFAULT 'month'", 'period_start': "TEXT NOT NULL DEFAULT ''",
@@ -198,6 +203,8 @@ def create_app(test_config=None):
     def guard():
         g.entry = None
         g.account = None
+        if request.path == PRESENTATION_FILES_API and request.method == 'POST':
+            request.max_content_length = MAX_FILE_SIZE
         if request.path == '/api/ai/chat':
             request.max_content_length = 128 * 1024
         if request.path == PUBLISH and request.method == 'POST':
@@ -251,7 +258,7 @@ def create_app(test_config=None):
         if request.method in ('POST', 'PUT', 'PATCH', 'DELETE'):
             if request.headers.get('Origin') != app.config['PUBLIC_ORIGIN']:
                 abort(403, description='Открой сайт в своей вкладке и повтори действие.')
-            if not request.is_json:
+            if not request.is_json and not (request.path == PRESENTATION_FILES_API and request.method == 'POST'):
                 abort(415, description='Ожидается JSON.')
             if request.path != '/api/auth/login':
                 if not g.entry:
@@ -393,6 +400,7 @@ def create_app(test_config=None):
                        can_manage_fund=g.account == 'owner' and fund_access())
 
     register_workspace(app, database, body, config)
+    register_presentation_files(app, database)
 
     @app.get('/api/offline/manifest')
     def offline_manifest():
