@@ -2,7 +2,16 @@
   "modules": [
     {
       "src": "lib/istoriya-rossii-brest-proverka3d.js",
-      "widgets": ["brest-conditions-check3d"]
+      "widgets": [
+        "brest-conditions-check3d"
+      ]
+    },
+    {
+      "src": "lib/ekonomika-predprinimatelstvo-renta3d.js",
+      "widgets": [
+        "eco-profit-07-3d",
+        "eco-land-rent-07-3d"
+      ]
     }
   ]
 }
