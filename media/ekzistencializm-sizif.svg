@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" role="img" aria-labelledby="title desc">
+  <title id="title">Сизиф: подъём и возвращение</title>
+  <desc id="desc">Камень поднимают по склону к вершине, после чего он скатывается к подножию. Стрелки показывают повторение.</desc>
+  <rect width="900" height="400" rx="24" fill="#161f32"/>
+  <path d="M50 340 L615 90 L850 340 Z" fill="#465b71" stroke="#9ab3c3" stroke-width="4"/>
+  <path d="M150 304 Q315 218 505 143" fill="none" stroke="#f2bf75" stroke-width="8" stroke-linecap="round"/>
+  <path d="M490 132 L523 137 L503 162 Z" fill="#f2bf75"/>
+  <path d="M635 132 Q760 160 800 260" fill="none" stroke="#a8d1df" stroke-width="7" stroke-dasharray="13 10" stroke-linecap="round"/>
+  <path d="M783 251 L807 277 L811 242 Z" fill="#a8d1df"/>
+  <circle cx="326" cy="210" r="34" fill="#cd9c60" stroke="#f4cc91" stroke-width="3"/>
+  <circle cx="257" cy="209" r="13" fill="#f2dfbf"/>
+  <path d="M257 224 L268 263 M264 238 L293 224 M267 260 L249 293 M267 260 L287 284" fill="none" stroke="#f2dfbf" stroke-width="10" stroke-linecap="round"/>
+  <text x="80" y="67" fill="#f6f7fa" font-family="Arial,sans-serif" font-size="25" font-weight="bold">Сизиф и камень</text>
+  <text x="90" y="111" fill="#f2bf75" font-family="Arial,sans-serif" font-size="20">1. Подъём</text>
+  <text x="620" y="74" fill="#a8d1df" font-family="Arial,sans-serif" font-size="20">2. Возвращение</text>
+  <text x="67" y="378" fill="#e2e8ef" font-family="Arial,sans-serif" font-size="16">Учебная схема · стрелки показывают повторение, а не физическую модель движения</text>
+</svg>
