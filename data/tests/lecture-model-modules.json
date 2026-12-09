@@ -12,6 +12,14 @@
         "eco-profit-07-3d",
         "eco-land-rent-07-3d"
       ]
+    },
+    {
+      "src": "lib/hobbes3d.js",
+      "widgets": [
+        "hobbes-nature3d",
+        "hobbes-contract3d",
+        "hobbes-authority3d"
+      ]
     }
   ]
 }
