@@ -1,6 +1,13 @@
 {
   "modules": [
     {
+      "src": "lib/ekonomika-znaniya3d.js",
+      "widgets": [
+        "eco-knowledge-sharing-3d",
+        "eco-knowledge-cost-3d"
+      ]
+    },
+    {
       "src": "lib/istoriya-rossii-brest-proverka3d.js",
       "widgets": [
         "brest-conditions-check3d"
