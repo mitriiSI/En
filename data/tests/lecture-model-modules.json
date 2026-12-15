@@ -27,6 +27,13 @@
         "hobbes-contract3d",
         "hobbes-authority3d"
       ]
+    },
+    {
+      "src": "lib/upravlenie-kontrol3d.js",
+      "widgets": [
+        "tu8-stock",
+        "tu8-limit"
+      ]
     }
   ]
 }
