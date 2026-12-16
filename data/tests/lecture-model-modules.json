@@ -42,6 +42,13 @@
         "rm16-reading",
         "rm16-paths"
       ]
+    },
+    {
+      "src": "lib/locke3d.js",
+      "widgets": [
+        "locke-judge3d",
+        "locke-fruit3d"
+      ]
     }
   ]
 }
