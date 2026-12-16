@@ -34,6 +34,14 @@
         "tu8-stock",
         "tu8-limit"
       ]
+    },
+    {
+      "src": "lib/filosofiya-rus16-3d.js",
+      "widgets": [
+        "rm16-river",
+        "rm16-reading",
+        "rm16-paths"
+      ]
     }
   ]
 }
