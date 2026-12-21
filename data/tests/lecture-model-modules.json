@@ -49,6 +49,15 @@
         "locke-judge3d",
         "locke-fruit3d"
       ]
+    },
+    {
+      "src": "lib/ekonomika-exam21-3d.js",
+      "widgets": [
+        "eco21-frontier",
+        "eco21-production",
+        "eco21-ice",
+        "eco21-cost"
+      ]
     }
   ]
 }
